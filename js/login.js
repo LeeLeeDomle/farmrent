@@ -1,4 +1,3 @@
-```javascript
 const pageLoader = document.getElementById("pageLoader");
 
 const themeToggle = document.getElementById("themeToggle");
@@ -173,4 +172,4 @@ backToTop.addEventListener("click", () => {
     });
 
 });
-```
+

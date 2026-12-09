@@ -1,4 +1,3 @@
-
 const pageLoader = document.getElementById("pageLoader");
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
@@ -10,7 +9,6 @@ const backToTop = document.getElementById("backToTop");
 const equipmentSearch = document.getElementById("equipmentSearch");
 const searchButton = document.getElementById("searchButton");
 const filterButtons = document.querySelectorAll(".filterButton");
-const equipmentGrid = document.querySelector(".equipmentGrid");
 const noResults = document.getElementById("noResults");
 
 const modalBackdrop = document.getElementById("modalBackdrop");
@@ -27,6 +25,7 @@ const internalLinks = document.querySelectorAll("a[href]");
 
 let selectedFilter = "all";
 let selectedEquipment = null;
+let lastFocusedElement = null;
 
 document.addEventListener("DOMContentLoaded", function () {
     const savedTheme = localStorage.getItem("farmRentTheme");
@@ -47,6 +46,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     attachRentButtons();
     filterEquipment();
+});
+
+window.addEventListener("pageshow", function () {
+    if (pageLoader) {
+        pageLoader.classList.remove("active");
+    }
 });
 
 if (themeToggle) {
@@ -270,6 +275,7 @@ function attachRentButtons() {
                 rentButton.closest(".equipmentCard");
 
             if (card) {
+                lastFocusedElement = rentButton;
                 openEquipmentModal(card);
             }
         });
@@ -309,11 +315,23 @@ function openEquipmentModal(card) {
         selectedEquipment.description;
 
     modalImage.className = "modalImage";
+    modalImage.style.backgroundImage = "";
 
     if (selectedEquipment.image) {
         modalImage.classList.add(
             selectedEquipment.image
         );
+    }
+
+    const cardImage = card.querySelector(".equipmentImage");
+
+    if (cardImage) {
+        const cardBackground =
+            window.getComputedStyle(cardImage).backgroundImage;
+
+        if (cardBackground && cardBackground !== "none") {
+            modalImage.style.backgroundImage = cardBackground;
+        }
     }
 
     modalImage.setAttribute(
@@ -337,6 +355,11 @@ function closeEquipmentModal() {
 
     document.body.classList.remove("modalOpen");
     selectedEquipment = null;
+
+    if (lastFocusedElement) {
+        lastFocusedElement.focus();
+        lastFocusedElement = null;
+    }
 }
 
 if (modalCloseButton) {
@@ -375,6 +398,11 @@ if (bookButton) {
             localStorage.setItem(
                 "farmRentBookingEquipment",
                 selectedEquipment.name
+            );
+
+            localStorage.setItem(
+                "farmRentBookingDetails",
+                JSON.stringify(selectedEquipment)
             );
         }
 

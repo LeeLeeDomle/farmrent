@@ -339,9 +339,9 @@ button {
 .heroEyebrow {
     margin: 0 0 15px;
     color: #ffffff;
-    font-size: 20px;
+    font-size: 15px;
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
 }
 
 .heroContent h1 {
@@ -436,14 +436,15 @@ button {
 .trustTrack {
     width: max-content;
     display: flex;
-    gap: 10px;
+    gap: 0;
     animation: trustMove 35s linear infinite;
 }
 
 .trustCard {
-    width: 235px;
-    min-height: 68px;
-    padding: 10px 12px;
+    width: 270px;
+    min-height: 80px;
+    margin-right: 12px;
+    padding: 12px 14px;
     border: 1px solid #e1e1e1;
     border-radius: 7px;
     background-color: #ffffff;
@@ -453,29 +454,28 @@ button {
 }
 
 .trustIcon {
-    width: 50px;
-    height: 44px;
+    width: 52px;
+    height: 46px;
     flex-shrink: 0;
     border-radius: 50%;
-    
     color: #228b22;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 10px;
+    font-size: 15px;
     font-weight: 800;
 }
 
 .trustCard h3 {
     margin: 0 0 3px;
     color: #111111;
-    font-size: 12px;
+    font-size: 16px;
 }
 
 .trustCard p {
     margin: 0;
     color: #333333;
-    font-size: 10px;
+    font-size: 13px;
     line-height: 1.4;
 }
 
@@ -497,9 +497,9 @@ button {
 .sectionEyebrow {
     margin: 0 0 8px;
     color: #228b22;
-    font-size: 24px;
+    font-size: 15px;
     font-weight: 800;
-    letter-spacing: 1.8px;
+    letter-spacing: 2.5px;
 }
 
 .sectionHeading h2 {
@@ -847,7 +847,7 @@ button {
     max-width: 580px;
     margin: 15px 0 21px;
     color: #333333;
-    font-size: 25px;
+    font-size: 19px;
     line-height: 1.6;
 }
 
@@ -1320,6 +1320,11 @@ body.darkMode .equipmentCard {
     border-color: #303b33;
 }
 
+body.darkMode .availabilityBadge {
+    background-color: #243027;
+    color: #5fd35f;
+}
+
 body.darkMode .equipmentDetails h3 {
     color: #ffffff;
 }
@@ -1427,6 +1432,11 @@ body.darkMode .modalPrice span:last-child {
     color: #c8cec9;
 }
 
+body.darkMode .modalAvailability {
+    background-color: #243027;
+    color: #5fd35f;
+}
+
 body.darkMode .modalDetailsGrid div {
     border-color: #303b33;
 }
@@ -1478,7 +1488,7 @@ body.darkMode .modalDetailsGrid div {
     }
 
     .trustCard {
-        width: 220px;
+        width: 250px;
     }
 
     .heroContent h1 {
@@ -1613,7 +1623,7 @@ body.darkMode .modalDetailsGrid div {
     }
 
     .ownerContent > p:not(.sectionEyebrow) {
-        font-size: 13px;
+        font-size: 17px;
     }
 
     .ownerFeature h3 {
@@ -1714,6 +1724,11 @@ body.darkMode .modalDetailsGrid div {
         padding: 40px 0;
     }
 
+    .heroEyebrow {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
     .heroContent h1 {
         max-width: 100%;
         font-size: 38px;
@@ -1746,12 +1761,13 @@ body.darkMode .modalDetailsGrid div {
     }
 
     .trustTrack {
-        gap: 8px;
+        gap: 0;
     }
 
     .trustCard {
-        width: 190px;
-        min-height: 58px;
+        width: 235px;
+        min-height: 70px;
+        margin-right: 8px;
         padding: 8px 10px;
         gap: 8px;
     }
@@ -1759,21 +1775,26 @@ body.darkMode .modalDetailsGrid div {
     .trustIcon {
         width: 38px;
         height: 36px;
-        font-size: 10px;
+        font-size: 13px;
     }
 
     .trustCard h3 {
-        font-size: 12px;
+        font-size: 14px;
     }
 
     .trustCard p {
-        font-size: 10px;
+        font-size: 12px;
         line-height: 1.3;
     }
 
     .equipmentSection {
         width: 92%;
         padding: 42px 0;
+    }
+
+    .sectionEyebrow {
+        font-size: 13px;
+        letter-spacing: 2px;
     }
 
     .sectionHeading {
@@ -1893,7 +1914,7 @@ body.darkMode .modalDetailsGrid div {
     }
 
     .ownerContent > p:not(.sectionEyebrow) {
-        font-size: 15px;
+        font-size: 16px;
         line-height: 1.5;
     }
 
@@ -1991,6 +2012,14 @@ body.darkMode .modalDetailsGrid div {
 
     .modalDetailsGrid div {
         padding: 9px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .trustTrack {
+        animation: none;
     }
 
 }
